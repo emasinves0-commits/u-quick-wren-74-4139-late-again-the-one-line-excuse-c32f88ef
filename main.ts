@@ -5,7 +5,7 @@ const MIN_CHARS = 1;
 const MAX_CHARS = 140;
 
 const entry =
-  "Sorry I'm late — my dog hid my keys, then sold me my shoes back one at a time, a treat per shoe.";
+  "Sorry I'm late — a seagull stole my office badge off my tray, and security made me sign in as my own guest for 20 minutes.";
 
 function validateExcuse(text: string): void {
   const trimmed = text.trim();
@@ -14,6 +14,10 @@ function validateExcuse(text: string): void {
   }
   if (trimmed.includes("\n")) {
     throw new Error("entry must be a single line");
+  }
+  const sentences = trimmed.split(/[.!?]+/).filter((part) => part.trim().length > 0);
+  if (sentences.length > 1) {
+    throw new Error("entry must be one sentence");
   }
 }
 
