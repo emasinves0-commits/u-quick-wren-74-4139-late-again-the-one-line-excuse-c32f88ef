@@ -5,7 +5,7 @@ const MIN_CHARS = 1;
 const MAX_CHARS = 140;
 
 const entry =
-  "My calendar still thinks I'm in Lisbon, so technically I'm three hours early.";
+  "Sorry I'm late — my dog hid my keys, then sold me my shoes back one at a time, a treat per shoe.";
 
 function validateExcuse(text: string): void {
   const trimmed = text.trim();
